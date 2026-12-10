@@ -22,6 +22,11 @@ jobs:
           bundler-cache: true
       - name: Build
         run: bundle exec jekyll build
+      - name: Check that no library versions are exposed
+        run: |
+          if grep -rniE '(font ?awesome|bootswatch|bootstrap|normalize\.css|jquery|jekyll|prettify)[^0-9<>"]{0,15}v?[0-9]+\.[0-9]+|\?v=[0-9]+\.[0-9]+' _site --include='*.html' --include='*.css' --include='*.js' --include='*.xml'; then
+            exit 1
+          fi
       - name: Check internal links, images and scripts
         run: >-
           bundle exec htmlproofer _site

@@ -85,7 +85,7 @@ categories:
 * Oficina: 6-305
 
 ### Taller
-[Hector Lopera Vergara](hector.loperav@udea.edu.co)
+[Hector Lopera Vergara](mailto:hector.loperav@udea.edu.co)
 * Correo: hector.loperav@udea.edu.co
 * Teléfono: 219 5630
 * Oficina: 6-128

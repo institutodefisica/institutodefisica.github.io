@@ -1,0 +1,16 @@
+@mixin open-sans($weight, $style) {
+  @font-face {
+    font-family: "Open Sans";
+    font-style: $style;
+    font-weight: $weight;
+    font-display: swap;
+    src: url("/assets/fonts/open-sans/open-sans-latin-#{$weight}-#{$style}.woff2") format("woff2");
+  }
+}
+
+@include open-sans(300, normal);
+@include open-sans(300, italic);
+@include open-sans(400, normal);
+@include open-sans(400, italic);
+@include open-sans(700, normal);
+@include open-sans(700, italic);

@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [develop]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+      - name: Build
+        run: bundle exec jekyll build
+      - name: Check internal links, images and scripts
+        run: >-
+          bundle exec htmlproofer _site
+          --disable-external
+          --no-enforce-https
+          --allow-missing-href
+          --swap-urls '^https\://fisica.udea.edu.co:'
+          --ignore-urls '/files\/coloquios\.html/,/files\/estudiantes-maestria/'

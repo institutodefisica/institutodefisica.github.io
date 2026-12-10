@@ -24,4 +24,4 @@ Sin Docker, se necesita Ruby 3.3: `bundle install` y después `bundle exec jekyl
 
 Cuando lo de `develop` esté listo, se abre un pull request de `develop` a `production`. Al fusionarlo, el sitio queda publicado en unos minutos. Cada cambio pasa antes por una revisión automática que arma el sitio y busca enlaces internos rotos.
 
-El sitio no carga nada de otros servidores: jQuery, Bootstrap, Font Awesome y la fuente Open Sans están en `assets/`. Los scripts van en archivos `.js` y los estilos en `_sass/`, nunca dentro del HTML, porque la política de seguridad del sitio bloquea los que estén escritos en la página.
+El sitio no carga nada de otros servidores: Font Awesome y la fuente Open Sans están en `assets/`, y el único JavaScript es `js/site.js` (el menú del celular) más `js/prettify.js`. Los scripts van en archivos `.js` y los estilos en `_sass/`, nunca dentro del HTML, porque la política de seguridad del sitio bloquea los que estén escritos en la página.

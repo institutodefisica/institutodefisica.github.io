@@ -3,4 +3,4 @@ _site/
 .jekyll-cache
 .vundle/
 .jekyll-metadata
-vendor/
+/vendor/

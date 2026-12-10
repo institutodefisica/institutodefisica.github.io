@@ -1,4 +1,6 @@
 _site/
 .sass-cache
+.jekyll-cache
 .vundle/
 .jekyll-metadata
+vendor/

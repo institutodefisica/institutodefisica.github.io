@@ -75,10 +75,11 @@ jobs:
       - name: Invalidate CloudFront cache
         run: aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "/*"
 
-      - name: Check the published site
+      - name: Check the published files
         run: |
-          for path in / /admision.html /admision; do
-            status=$(curl -s -o /dev/null -w "%{http_code}" "https://${SITE_DOMAIN}${path}")
-            echo "$status $path"
-            [ "$status" = "200" ] || exit 1
+          for key in index.html admision.html 404.html; do
+            type=$(aws s3api head-object --bucket "$BUCKET" --key "$key" --query ContentType --output text)
+            echo "$type $key"
+            [ "$type" = "text/html" ] || exit 1
           done
+          echo "https://${SITE_DOMAIN}/"

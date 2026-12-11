@@ -1,0 +1,13 @@
+services:
+  site:
+    image: ruby:3.3
+    working_dir: /site
+    command: sh -c "bundle install && bundle exec jekyll serve --host 0.0.0.0 --force_polling"
+    ports:
+      - "4000:4000"
+    volumes:
+      - .:/site
+      - gems:/usr/local/bundle
+
+volumes:
+  gems:

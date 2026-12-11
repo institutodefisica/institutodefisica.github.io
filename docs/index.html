@@ -11,31 +11,7 @@ Automatically generated HTML file from DocOnce source
 <title>Guía para añadir contenidos</title>
 
 
-<style type="text/css">
-/* blueish style */
-
-/* Color definitions:  http://www.december.com/html/spec/color0.html
-   CSS examples:       http://www.w3schools.com/css/css_examples.asp */
-
-body {
-  margin-top: 1.0em;
-  background-color: #ffffff;
-  font-family: Helvetica, Arial, FreeSans, san-serif;
-  color: #000000;
-}
-h1 { font-size: 1.8em; color: #1e36ce; }
-h2 { font-size: 1.6em; color: #1e36ce; }
-h3 { font-size: 1.4em; color: #1e36ce; }
-a { color: #1e36ce; text-decoration:none; }
-tt { font-family: "Courier New", Courier; }
-/* pre style removed because it will interfer with pygments */
-p { text-indent: 0px; }
-hr { border: 0; width: 80%; border-bottom: 1px solid #aaa}
-p.caption { width: 80%; font-style: normal; text-align: left; }
-hr.figure { border: 0; width: 80%; border-bottom: 1px solid #aaa}
-
-div { text-align: justify; text-justify: inter-word; }
-</style>
+<link rel="stylesheet" href="guia.css">
 
 
 </head>
@@ -212,7 +188,7 @@ correspondiente, por ejemplo,
 <p>
 
 <!-- code=text typeset with pygments style "default" -->
-<div class="highlight" style="background: #f8f8f8"><pre style="line-height: 125%"><span></span># Título pricipal
+<div class="highlight"><pre><span></span># Título pricipal
 </pre></div>
 <p>
 Los subt&#237;tulos y t&#237;tulos de las secciones se obtienen a&#241;adiendo un s&#237;mbolo <code>#</code>
@@ -221,7 +197,7 @@ adicional por cada grado en la jerarqu&#237;a de contenidos. Por ejemplo,
 <p>
 
 <!-- code=text typeset with pygments style "default" -->
-<div class="highlight" style="background: #f8f8f8"><pre style="line-height: 125%"><span></span># Encabezado 1 
+<div class="highlight"><pre><span></span># Encabezado 1 
 ## Encabezado 2
 ### Encabezado 3 
 #### Encabezado 4 
@@ -238,7 +214,7 @@ l&#237;neas en blanco. El p&#225;rrafo no debe llevar indentaci&#243;n. Por ejem
 <p>
 
 <!-- code=text typeset with pygments style "default" -->
-<div class="highlight" style="background: #f8f8f8"><pre style="line-height: 125%"><span></span>Esto es un párrafo en markdown
+<div class="highlight"><pre><span></span>Esto es un párrafo en markdown
 así contenga un salgo de línea  
 
 Por otro lado, la línea en blanco separa este párrafo del párrafo anterior.
@@ -272,7 +248,7 @@ n&#250;meros correspondientes a cada &#237;tem tal como se ilustra a continuaci&
 <p>
 
 <!-- code=text typeset with pygments style "default" -->
-<div class="highlight" style="background: #f8f8f8"><pre style="line-height: 125%"><span></span> * Este es un elemento de una lista  
+<div class="highlight"><pre><span></span> * Este es un elemento de una lista  
  * Este también.
    Este contenido se añade al mismo elemento anterior
    pues no está terminado en doble espacio.  
@@ -322,7 +298,7 @@ entre par&#233;ntesis precedida de un texto indicativo, por ejemplo
 <p>
 
 <!-- code=text typeset with pygments style "default" -->
-<div class="highlight" style="background: #f8f8f8"><pre style="line-height: 125%"><span></span>[Enlace a google](http://www.google.com) y otro a
+<div class="highlight"><pre><span></span>[Enlace a google](http://www.google.com) y otro a
 [Universidad de Antioquia](http://www.udea.edu.co)
 </pre></div>
 <p>
@@ -338,7 +314,7 @@ un s&#237;mbolo de admiraci&#243;n <code>!</code>, y apuntando la ruta a la ubic
 <p>
 
 <!-- code=text typeset with pygments style "default" -->
-<div class="highlight" style="background: #f8f8f8"><pre style="line-height: 125%"><span></span>![Descripción de Imagen](ruta_a_la_imagen en disco)
+<div class="highlight"><pre><span></span>![Descripción de Imagen](ruta_a_la_imagen en disco)
 </pre></div>
 
 <h2 id="___sec10">Bloques (block quotes) </h2>
@@ -347,7 +323,7 @@ Es posible utilizar un formato especial para citas. Por ejemplo,
 <p>
 
 <!-- code=text typeset with pygments style "default" -->
-<div class="highlight" style="background: #f8f8f8"><pre style="line-height: 125%"><span></span>&gt; Alicia, en qué se parece un cuervo a un escritorio?  
+<div class="highlight"><pre><span></span>&gt; Alicia, en qué se parece un cuervo a un escritorio?  
 &gt; --El sobrerero loco en *Alicia en el país de las maravillas*
 </pre></div>
 <p>
@@ -364,7 +340,7 @@ dos s&#237;mbolos de comilla inversa  \`, as&#237;
 <p>
 
 <!-- code=text typeset with pygments style "default" -->
-<div class="highlight" style="background: #f8f8f8"><pre style="line-height: 125%"><span></span>Esta es una línea donde se ilustra `código` que será
+<div class="highlight"><pre><span></span>Esta es una línea donde se ilustra `código` que será
 ejecutado en la `terminal`
 </pre></div>
 <p>
@@ -378,7 +354,7 @@ si se introducen entre tres caracteres de comilla inversa  \`, as&#237;:
 <p>
 
 <!-- code=text typeset with pygments style "default" -->
-<div class="highlight" style="background: #f8f8f8"><pre style="line-height: 125%"><span></span>```
+<div class="highlight"><pre><span></span>```
 Bloque de código fuente...
 .
 .
@@ -392,7 +368,7 @@ Que es procesado en las l&#237;neas,
 <p>
 
 <!-- code=text typeset with pygments style "default" -->
-<div class="highlight" style="background: #f8f8f8"><pre style="line-height: 125%"><span></span>Bloque de código fuente...
+<div class="highlight"><pre><span></span>Bloque de código fuente...
 .
 .
 .
@@ -432,7 +408,7 @@ Un &#225;rbol de directorios en Jekyll tiene la estructura,
 <p>
 
 <!-- code=text typeset with pygments style "default" -->
-<div class="highlight" style="background: #f8f8f8"><pre style="line-height: 125%"><span></span>atom.xml
+<div class="highlight"><pre><span></span>atom.xml
 _config.yml
 css/
 docs/
@@ -464,7 +440,7 @@ y ser enlazada desde all&#237; como
 <p>
 
 <!-- code=text typeset with pygments style "default" -->
-<div class="highlight" style="background: #f8f8f8"><pre style="line-height: 125%"><span></span>![Descripción_de_la_imagen](images/nombre_de_archivo)
+<div class="highlight"><pre><span></span>![Descripción_de_la_imagen](images/nombre_de_archivo)
 </pre></div>
 <p>
 Tambi&#233;n es posible tener subdirectorios dentro de <code>images/</code>, para servir 
@@ -473,7 +449,7 @@ im&#225;genes c&#243;mo:
 <p>
 
 <!-- code=text typeset with pygments style "default" -->
-<div class="highlight" style="background: #f8f8f8"><pre style="line-height: 125%"><span></span>![Descripción_de_la_imagen](images/directorio1/directorio2/nombre_de_archivo)
+<div class="highlight"><pre><span></span>![Descripción_de_la_imagen](images/directorio1/directorio2/nombre_de_archivo)
 </pre></div>
 <p>
 Tambi&#233;n es posible servir im&#225;genes desde enlaces externos siempre y cuando 
@@ -495,7 +471,7 @@ cuando cada archivo se enlace de forma adecuada, por ejemplo,
 <p>
 
 <!-- code=text typeset with pygments style "default" -->
-<div class="highlight" style="background: #f8f8f8"><pre style="line-height: 125%"><span></span>[Enlace de archivo](files/directorio1/directorio2/nombre_de_archivo)
+<div class="highlight"><pre><span></span>[Enlace de archivo](files/directorio1/directorio2/nombre_de_archivo)
 </pre></div>
 <p>
 De esta manera se pueden servir PDF sobre convocatorias, resoluciones,
@@ -590,7 +566,7 @@ Una cabecera YAML para una convocatoria puede tener la forma,
 <p>
 
 <!-- code=text typeset with pygments style "default" -->
-<div class="highlight" style="background: #f8f8f8"><pre style="line-height: 125%"><span></span>---
+<div class="highlight"><pre><span></span>---
 layout: post
 title: Convocatoria 123
 date: 2018-01-15 06:00:00
@@ -605,7 +581,7 @@ mediante el YAML,
 <p>
 
 <!-- code=text typeset with pygments style "default" -->
-<div class="highlight" style="background: #f8f8f8"><pre style="line-height: 125%"><span></span>---
+<div class="highlight"><pre><span></span>---
 title: Computo alto desempeño
 permalink: &quot;/curso/computo-alto-desempeno&quot;
 layout: page
@@ -640,7 +616,7 @@ Una de las p&#225;ginas de ejemplo est&#225; constru&#237;da de la siguiente man
 <p>
 
 <!-- code=text typeset with pygments style "default" -->
-<div class="highlight" style="background: #f8f8f8"><pre style="line-height: 125%"><span></span>---
+<div class="highlight"><pre><span></span>---
 title: Ejemplo
 date: 2017-09-09 17:07:00 
 layout: post
@@ -719,7 +695,7 @@ Con el layout page podemos enlazar un permalink a la ruta
 <p>
 
 <!-- code=text typeset with pygments style "default" -->
-<div class="highlight" style="background: #f8f8f8"><pre style="line-height: 125%"><span></span>---
+<div class="highlight"><pre><span></span>---
 title: Doctorado
 permalink: &quot;/posgrado/fisica-doctorado&quot;
 layout: page

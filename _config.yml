@@ -15,7 +15,9 @@ instituto: "/instituto.html"
 admision: "/admision.html"
 indicador: "/indicador.html"
 contacto: "/contacto.html"
-#url: "http://fisica.udea.edu.co"
+url: "https://fisica.udea.edu.co"
+sass:
+  style: compressed
 exclude:
 - config.ru
 - Gemfile
@@ -24,6 +26,13 @@ exclude:
 - Procfile
 - Rakefile
 - TODO.md
+- README.md
+- LICENSE
+- compose.yaml
+- docs/Makefile
+- docs/README.md
+- docs/guia.do.txt
+- docs/partials
 include:
 - _pages
 categories:

@@ -3,11 +3,12 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [develop]
+    branches: [master]
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -22,6 +23,8 @@ jobs:
           bundler-cache: true
       - name: Build
         run: bundle exec jekyll build
+        env:
+          JEKYLL_ENV: production
       - name: Check that no library versions are exposed
         run: |
           if grep -rniE '(font ?awesome|bootswatch|bootstrap|normalize\.css|jquery|jekyll|prettify)[^0-9<>"]{0,15}v?[0-9]+\.[0-9]+|\?v=[0-9]+\.[0-9]+' _site --include='*.html' --include='*.css' --include='*.js' --include='*.xml'; then
@@ -35,3 +38,69 @@ jobs:
           --allow-missing-href
           --swap-urls '^https\://fisica.udea.edu.co:'
           --ignore-urls '/files\/coloquios\.html/,/files\/estudiantes-maestria/'
+      - uses: actions/upload-artifact@v7
+        if: ${{ github.event_name != 'pull_request' && github.ref_name == 'master' }}
+        with:
+          name: site
+          path: _site
+          retention-days: 7
+
+  deploy:
+    needs: build
+    if: ${{ github.event_name != 'pull_request' && github.ref_name == 'master' && (github.event_name == 'workflow_dispatch' || vars.DEPLOY_PROD == 'true') }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
+      BUCKET: ${{ vars.SITE_BUCKET }}
+      DISTRIBUTION_ID: ${{ vars.SITE_DISTRIBUTION_ID }}
+      SITE_DOMAIN: ${{ vars.SITE_DOMAIN }}
+    steps:
+      - name: Validate deploy settings
+        env:
+          ROLE_ARN: ${{ secrets.AWS_ROLE_PRODUCTION_ARN }}
+        run: |
+          missing=0
+          for name in ROLE_ARN BUCKET DISTRIBUTION_ID SITE_DOMAIN; do
+            if [ -z "${!name}" ]; then
+              echo "Missing $name"
+              missing=1
+            fi
+          done
+          exit $missing
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: _site
+
+      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_PRODUCTION_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Sync to S3
+        run: |
+          aws s3 sync _site/ "s3://${BUCKET}/" --delete \
+            --exclude "*.html" --exclude "*.xml" \
+            --cache-control "public, max-age=86400"
+          aws s3 sync _site/ "s3://${BUCKET}/" --delete \
+            --exclude "*" --include "*.html" --include "*.xml" \
+            --cache-control "public, max-age=300, must-revalidate"
+
+      - name: Invalidate CloudFront cache
+        run: aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "/*"
+
+      - name: Check the published files
+        run: |
+          for key in index.html admision.html 404.html; do
+            type=$(aws s3api head-object --bucket "$BUCKET" --key "$key" --query ContentType --output text)
+            echo "$type $key"
+            [ "$type" = "text/html" ] || exit 1
+          done
+          echo "https://${SITE_DOMAIN}/"
